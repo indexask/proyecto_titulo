@@ -66,13 +66,14 @@ dev_dependencies:
 flutter_launcher_icons:
   android: true
   ios: false
-  image_path: "assets/logo/gygtrack_logo.png"
+  # Ícono con fondo blanco (el logo transparente se vería recortado como ícono).
+  image_path: "assets/logo/gygtrack_icon.png"
   adaptive_icon_background: "#FFFFFF"
   adaptive_icon_foreground: "assets/logo/gygtrack_logo.png"
   remove_alpha_ios: true
   web:
     generate: true
-    image_path: "assets/logo/gygtrack_logo.png"
+    image_path: "assets/logo/gygtrack_icon.png"
     background_color: "#FFFFFF"
     theme_color: "#1565C0"
 

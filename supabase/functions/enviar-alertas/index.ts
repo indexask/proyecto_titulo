@@ -18,10 +18,18 @@ import { AlertaParaEnviar, destinatarios, mensajeAlerta } from "./mensajes.ts";
 const ANTIGUEDAD_MAXIMA_HORAS = 36;
 
 servir(async (req) => {
-  const claveServicio = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
-  if (!claveServicio || req.headers.get("Authorization") !== `Bearer ${claveServicio}`) {
+  // Token compartido con el CRON (public.disparar_envio_push). Esta función
+  // corre con verify_jwt=false (ver supabase/config.toml), así que este token
+  // es la barrera de acceso. No se usa la service_role porque el proyecto
+  // migró a las claves nuevas y la service_role heredada ya no está disponible.
+  const cronToken = Deno.env.get("GYGTRACK_CRON_TOKEN") ?? "";
+  if (!cronToken || req.headers.get("Authorization") !== `Bearer ${cronToken}`) {
     throw new HttpError(401, "No autorizado");
   }
+
+  // La service_role (inyectada por Supabase) se usa solo para el acceso a la
+  // base de datos (lee alertas/usuarios/dispositivos y marca push_enviada).
+  const claveServicio = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
 
   const cuentaJson = Deno.env.get("FIREBASE_SERVICE_ACCOUNT");
   if (!cuentaJson) throw new HttpError(500, "Falta el secreto FIREBASE_SERVICE_ACCOUNT");

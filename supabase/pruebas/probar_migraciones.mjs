@@ -317,11 +317,11 @@ ok((await falla(C1, `select disparar_envio_push()`)) !== null, "un usuario no pu
 ok((await db.query(`select disparar_envio_push() r`)).rows[0].r === false,
   "sin secretos en Vault no se llama a la Edge Function");
 await db.exec(`insert into vault.decrypted_secrets values
-  ('gygtrack_url_proyecto', 'https://abc.supabase.co/'), ('gygtrack_service_role_key', 'clave-servicio')`);
+  ('gygtrack_url_proyecto', 'https://abc.supabase.co/'), ('gygtrack_cron_token', 'token-cron')`);
 ok((await db.query(`select disparar_envio_push() r`)).rows[0].r === true, "con secretos se dispara el envío");
 const sol = (await db.query(`select url, headers from net.solicitudes`)).rows[0];
 ok(sol.url === "https://abc.supabase.co/functions/v1/enviar-alertas" &&
-   sol.headers.Authorization === "Bearer clave-servicio", `llama a enviar-alertas con la service key (${sol.url})`);
+   sol.headers.Authorization === "Bearer token-cron", `llama a enviar-alertas con el token del CRON (${sol.url})`);
 const cmd = (await db.query(`select command from cron.job where jobname = 'gygtrack-generar-alertas'`)).rows[0].command;
 ok(cmd.includes("generar_alertas()") && cmd.includes("disparar_envio_push()"),
   "el CRON genera las alertas y luego dispara el push");

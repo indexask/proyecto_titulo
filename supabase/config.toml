@@ -1,0 +1,8 @@
+project_id = "proyecto_titulo"
+
+# La función enviar-alertas la invoca el CRON (public.disparar_envio_push) con
+# un token propio (GYGTRACK_CRON_TOKEN), no con un JWT de Supabase. Por eso se
+# desactiva la verificación JWT del gateway solo para esta función. El resto de
+# las funciones mantienen verify_jwt = true (valor por defecto).
+[functions.enviar-alertas]
+verify_jwt = false

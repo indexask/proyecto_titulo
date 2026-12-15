@@ -44,7 +44,6 @@ class _LoginPantallaState extends ConsumerState<LoginPantalla> {
 
   @override
   Widget build(BuildContext context) {
-    final tema = Theme.of(context);
     return Scaffold(
       body: SafeArea(
         child: Center(
@@ -58,13 +57,13 @@ class _LoginPantallaState extends ConsumerState<LoginPantalla> {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Icon(Icons.local_shipping, size: 56, color: tema.colorScheme.primary),
-                    const SizedBox(height: 8),
-                    Text('GyGTrack',
-                        style: tema.textTheme.headlineMedium, textAlign: TextAlign.center),
-                    Text('GyG Comercial',
-                        style: tema.textTheme.bodyMedium, textAlign: TextAlign.center),
-                    const SizedBox(height: 32),
+                    Image.asset(
+                      'assets/logo/gygtrack_logo.png',
+                      height: 150,
+                      fit: BoxFit.contain,
+                      semanticLabel: 'GyGTrack',
+                    ),
+                    const SizedBox(height: 24),
                     TextFormField(
                       controller: _correoCtrl,
                       keyboardType: TextInputType.emailAddress,
